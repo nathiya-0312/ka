@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Typing Speed Tester</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #text {
+            font-size: 18px;
+            margin: 20px;
+        }
+        textarea {
+            width: 300px;
+            height: 100px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Typing Speed Tester</h2>
+
+<p id="text">The quick brown fox jumps over the lazy dog</p>
+
+<textarea id="input" placeholder="Start typing here..."></textarea><br>
+
+<button onclick="startTest()">Start</button>
+<button onclick="endTest()">End</button>
+
+<p id="result"></p>
+
+<script>
+let startTime, endTime;
+
+function startTest() {
+    startTime = new Date().getTime();
+    document.getElementById("input").value = "";
+    document.getElementById("result").innerHTML = "";
+}
+
+function endTest() {
+    endTime = new Date().getTime();
+    let totalTime = (endTime - startTime) / 1000;
+
+    let typedText = document.getElementById("input").value;
+    let wordCount = typedText.trim().split(" ").length;
+
+    let speed = Math.round((wordCount / totalTime) * 60);
+
+    document.getElementById("result").innerHTML =
+        "Time: " + totalTime + " sec <br>Speed: " + speed + " WPM";
+}
+</script>
+
+</body>
+</html>

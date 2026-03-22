@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>specific key</h3>
+    <input type="text" id="kk" placeholder="Enter the key">
+
+<p id="result"></p>
+
+<script>
+let kk = document.getElementById("kk");
+
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        alert("Enter pressed");
+    } else if (e.key === "Escape") {
+        alert("Esc pressed");
+    }
+});
+</script>
+</body>
+</html>

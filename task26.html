@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Live Search Filter</h3>
+
+<input type="text" id="search" placeholder="Search...">
+
+<ul id="list">
+    <li>Apple</li>
+    <li>Banana</li>
+    <li>Mango</li>
+    <li>Orange</li>
+    <li>Grapes</li>
+</ul>
+
+<script>
+let input = document.getElementById("search");
+let items = document.querySelectorAll("#list li");
+
+input.addEventListener("input", function() {
+    let value = input.value.toLowerCase();
+
+    items.forEach(function(item) {
+        let text = item.innerText.toLowerCase();
+
+        if (text.includes(value)) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+});
+</script>
+</body>
+</html>
